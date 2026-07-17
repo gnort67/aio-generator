@@ -1,0 +1,30 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="55%" stop-color="#4338CA"/>
+      <stop offset="100%" stop-color="#0E7490"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#FB923C"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- pegboard dots -->
+  <g fill="#FFFFFF" opacity="0.14">
+    <circle cx="96" cy="96" r="10"/>
+    <circle cx="416" cy="96" r="10"/>
+    <circle cx="96" cy="416" r="10"/>
+    <circle cx="416" cy="416" r="10"/>
+  </g>
+  <!-- central generator spark / asterisk mark -->
+  <g transform="translate(256,256)">
+    <g stroke="#FFFFFF" stroke-width="26" stroke-linecap="round">
+      <line x1="0" y1="-118" x2="0" y2="118"/>
+      <line x1="-102" y1="-59" x2="102" y2="59"/>
+      <line x1="-102" y1="59" x2="102" y2="-59"/>
+    </g>
+    <circle r="30" fill="url(#spark)"/>
+  </g>
+</svg>

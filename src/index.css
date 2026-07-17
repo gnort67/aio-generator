@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
+
+  /* Neutral surface scale */
+  --color-surface-0: #ffffff;
+  --color-surface-1: #f7f7f6;
+  --color-surface-2: #efeeec;
+  --color-surface-3: #e4e3e0;
+
+  /* Toolboard accent palette — each generator owns one hue */
+  --color-tool-violet: #7c6aef;
+  --color-tool-rose: #ef5f7c;
+  --color-tool-sky: #3b9eef;
+  --color-tool-emerald: #22b38a;
+  --color-tool-amber: #e8a33d;
+  --color-tool-cyan: #24b6c6;
+  --color-tool-indigo: #5b5fef;
+  --color-tool-fuchsia: #d6569b;
+  --color-tool-orange: #e8793d;
+
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-scale-in: scale-in 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #f7f7f6;
+    color: #18181b;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .dark body {
+    background-color: #0b0d12;
+    color: #f1f1f2;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-tool-indigo) 35%, transparent);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #c7c6c2 transparent;
+  }
+  .dark * {
+    scrollbar-color: #2c2f38 transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: #c7c6c2;
+    border-radius: 8px;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background-color: #2c2f38;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-tool-indigo);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .card-surface {
+    @apply bg-white dark:bg-[#12141a] border border-zinc-200/80 dark:border-white/8 rounded-2xl;
+  }
+
+  .tool-pegboard {
+    background-image: radial-gradient(circle, currentColor 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+}
